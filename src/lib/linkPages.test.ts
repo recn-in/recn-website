@@ -33,5 +33,9 @@ test('/l/work/ sends no referrer and stays out of search', () => {
 
 test('/l/work/ names the place in the app the way the app does', () => {
   assert.match(markup, /Settings › You › Your devices/);
-  assert.match(markup, /<b>Link a browser<\/b>/);
+  assert.match(markup, /<b>Add a device<\/b>/);
+  // The app adds a browser as a device; it has no "link a browser" wording.
+  // Read as a person would: the title and body with tags and styles taken out.
+  const text = markup.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+  assert.doesNotMatch(text, /\blink/i);
 });
