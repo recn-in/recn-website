@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Link a browser to RECN Work</title>
+<link rel="icon" href="/work-icon-1024.png">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: light dark; --background: #ffffff; --surface: #f7f6f4; --ink: #2d2926; --secondary: #888b8d; --divider: #e4e3e1; --mono: "SFMono-Regular", "SF Mono", "Cascadia Code", monospace; }
+@media (prefers-color-scheme: dark) { :root { --background: #141414; --surface: #1e1e1e; --ink: #f2f0ed; --divider: #333333; } }
+html, body, h1, h2, p, ol, ul { margin: 0; }
+body { min-height: 100vh; background: var(--background); color: var(--ink); font: 15px/1.6 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { width: min(100%, 30rem); margin-inline: auto; padding: clamp(32px, 9vh, 88px) 22px 48px; }
+a { color: inherit; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; }
+.label { color: var(--secondary); font: 600 0.67rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+h1 { margin-top: 28px; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.lede { margin-top: 12px; color: var(--secondary); font-size: 1rem; overflow-wrap: anywhere; }
+.note { margin-top: 14px; color: var(--secondary); font-size: 0.82rem; }
+.how { margin-top: 32px; }
+.steps { margin-top: 14px; padding: 0; list-style: none; counter-reset: step; border-top: 1px solid var(--divider); }
+.steps li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--divider); counter-increment: step; }
+.steps li::before { content: counter(step); flex: none; width: 1.2em; color: var(--secondary); font: 600 0.8rem/1.9 var(--mono); }
+.steps b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.get { margin-top: 36px; }
+.get ul { margin-top: 14px; padding: 0; list-style: none; border-top: 1px solid var(--divider); }
+.get li { border-bottom: 1px solid var(--divider); }
+.get a, .get span { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; text-decoration: none; }
+.get a:hover strong { text-decoration: underline; }
+.get strong { font-weight: 600; }
+.get small { color: var(--secondary); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<!-- This address carries a one-time code and the browser's key after the #.
+     The page runs no script, so nothing here can read, keep or send it. -->
+<main>
+<div class="brand"><img src="/work-icon-1024.png" alt=""><span class="label">RECN Work · Link a browser</span></div>
+<h1>Scan this code in RECN Work</h1>
+<p class="lede">The code you scanned links a browser to RECN Work on your phone. Your camera opened it here instead. Scan it again from inside the app.</p>
+<section class="how" aria-labelledby="how-title">
+<h2 class="label" id="how-title">On your phone</h2>
+<ol class="steps">
+<li><span>Open <b>RECN Work</b>.</span></li>
+<li><span>Go to <b>Settings › You › Your devices</b>.</span></li>
+<li><span>Tap <b>Link a browser</b> and scan the code on the other screen again.</span></li>
+</ol>
+<p class="note">Can't scan? Copy this page's address from the address bar and paste it into Link a browser instead. The code works once. If RECN Work won't take it, use the new code the browser shows.</p>
+</section>
+<section class="get" aria-labelledby="get-title">
+<h2 class="label" id="get-title">Don't have RECN Work yet?</h2>
+<ul>
+<li><a href="https://testflight.apple.com/join/NNtW63uv" rel="noreferrer"><strong>iPhone · iPad</strong><small>Join on TestFlight ↗</small></a></li>
+<li><span><strong>Android</strong><small>Coming soon</small></span></li>
+</ul>
+<p class="note">After installing, scan the code again from Link a browser.</p>
+</section>
+</main>
+</body>
+</html>
