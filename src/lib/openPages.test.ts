@@ -63,14 +63,14 @@ test('both pages run the same script', () => {
 });
 
 /** Runs a page's script against a stand-in DOM; returns what it shows. */
-function visit(product: string, fragment: string) {
+function visit(product: string, fragment: string, pathname = `/o/${product}/`) {
   const elements = new Map<string, { textContent: string; hidden: boolean; href?: string }>();
   const element = (id: string) => {
     if (!elements.has(id)) elements.set(id, { textContent: '', hidden: true });
     return elements.get(id)!;
   };
   vm.runInNewContext(scriptOf(pages[product])[0][2], {
-    location: { pathname: `/o/${product}/`, hash: fragment ? `#${fragment}` : '' },
+    location: { pathname, hash: fragment ? `#${fragment}` : '' },
     document: { getElementById: element },
   });
   return {
@@ -97,4 +97,11 @@ test('a link that does not read opens nothing', () => {
     assert.equal(page.target, undefined, fragment);
     assert.ok(!page.shown('open'), fragment);
   }
+});
+
+test('a page served under another path opens nothing', () => {
+  const page = visit('work', 'note/abc', '/x/o/work/');
+  assert.equal(page.text('title'), "This link doesn't read.");
+  assert.equal(page.target, undefined);
+  assert.ok(!page.shown('open'));
 });

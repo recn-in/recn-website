@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6EIP3sC4QyousBSshO6eBd1g28bKqXji41YmmDfED+U='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hdCUJAL2i7xNEwPMUa73HFc63hLHal8/UJjuP4o45NU='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Open in RECN Rec</title>
 <link rel="icon" href="/rec-icon-1024.png">
@@ -69,7 +69,7 @@ h1 { margin-top: 28px; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; l
   var id = parts[1];
   var $ = function (name) { return document.getElementById(name); };
 
-  if (parts.length === 2 && kinds.indexOf(kind) >= 0 && /^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+  if (['rec', 'work'].indexOf(here) >= 0 && parts.length === 2 && kinds.indexOf(kind) >= 0 && /^[A-Za-z0-9_-]{1,64}$/.test(id)) {
     $('title').textContent = 'A ' + kind + ' in ' + apps[here];
     $('open').href = 'recn-' + here + '://open/' + kind + '/' + id;
     $('open').hidden = false;
