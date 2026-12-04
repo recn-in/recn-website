@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6EIP3sC4QyousBSshO6eBd1g28bKqXji41YmmDfED+U='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Open in RECN Rec</title>
+<link rel="icon" href="/rec-icon-1024.png">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { color-scheme: light dark; --background: #ffffff; --surface: #f7f6f4; --ink: #2d2926; --secondary: #888b8d; --divider: #e4e3e1; --single: #d4a017; --mono: "SFMono-Regular", "SF Mono", "Cascadia Code", monospace; }
+@media (prefers-color-scheme: dark) { :root { --background: #141414; --surface: #1e1e1e; --ink: #f2f0ed; --divider: #333333; --single: #e6c26e; } }
+html, body, h1, h2, p, ul { margin: 0; }
+body { min-height: 100vh; background: var(--background); color: var(--ink); font: 15px/1.6 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { width: min(100%, 30rem); margin-inline: auto; padding: clamp(32px, 9vh, 88px) 22px 48px; }
+a { color: inherit; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 44px; height: 44px; border-radius: 10px; }
+.label { color: var(--secondary); font: 600 0.67rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+h1 { margin-top: 28px; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.lede { margin-top: 12px; color: var(--secondary); font-size: 1rem; overflow-wrap: anywhere; }
+.note { margin-top: 14px; color: var(--secondary); font-size: 0.82rem; }
+.open { margin-top: 32px; }
+.button { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--background); font: inherit; font-size: 0.85rem; font-weight: 650; text-decoration: none; cursor: pointer; }
+.button[hidden] { display: none; }
+.button:hover { opacity: 0.85; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.get { margin-top: 36px; }
+.get ul { margin-top: 14px; padding: 0; list-style: none; border-top: 1px solid var(--divider); }
+.get li { border-bottom: 1px solid var(--divider); }
+.get a, .get span { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; text-decoration: none; }
+.get a:hover strong { text-decoration: underline; }
+.get strong { font-weight: 600; }
+.get small { color: var(--secondary); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="/rec-icon-1024.png" alt=""><span class="label">RECN Rec · Link</span></div>
+<h1 id="title">Open in RECN Rec</h1>
+<p class="lede" id="lede">This link opens one item in RECN Rec.</p>
+<section class="open">
+<p><a class="button" id="open" rel="noreferrer" hidden>Open in RECN Rec</a></p>
+<p class="note">If nothing opens, RECN Rec is not on this device yet.</p>
+</section>
+<section class="get" aria-labelledby="get-title">
+<h2 class="label" id="get-title">Don't have RECN Rec yet?</h2>
+<ul>
+<li><a href="https://testflight.apple.com/join/h2Xw8MpE" rel="noreferrer"><strong>iPhone · iPad</strong><small>Join on TestFlight ↗</small></a></li>
+<li><a href="https://play.google.com/apps/testing/com.recn.rec" rel="noreferrer"><strong>Android</strong><small>Join early access ↗</small></a></li>
+<li><a href="/rec/" rel="noreferrer"><strong>Mac · Windows</strong><small>Download →</small></a></li>
+</ul>
+<p class="note">After installing, tap the link again.</p>
+</section>
+</main>
+<script>
+// Says what the link is for and opens it in this page's app. The fragment
+// never leaves this script: no request, no storage. The app address is built
+// only from a kind on the list and an id of safe characters, and the page
+// shows only text.
+(function () {
+  var apps = { rec: 'RECN Rec', work: 'RECN Work' };
+  var kinds = ['project', 'take', 'session', 'note', 'drawing'];
+  var here = location.pathname.split('/')[2];
+  var parts = location.hash.slice(1).split('?')[0].split('/');
+  var kind = parts[0];
+  var id = parts[1];
+  var $ = function (name) { return document.getElementById(name); };
+
+  if (parts.length === 2 && kinds.indexOf(kind) >= 0 && /^[A-Za-z0-9_-]{1,64}$/.test(id)) {
+    $('title').textContent = 'A ' + kind + ' in ' + apps[here];
+    $('open').href = 'recn-' + here + '://open/' + kind + '/' + id;
+    $('open').hidden = false;
+  } else {
+    $('title').textContent = "This link doesn't read.";
+    $('lede').textContent = 'It may be cut short or from a newer version of ' + apps[here] + '. Ask for the link again.';
+  }
+})();
+</script>
+</body>
+</html>
