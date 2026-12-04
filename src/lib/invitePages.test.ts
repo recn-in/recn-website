@@ -135,7 +135,7 @@ test('a link that does not read keeps the plain page', () => {
   assert.equal(open('rec', '').text('lede'), '');
 });
 
-test('each app claims only its own invite path', () => {
+test('each app claims only its own invite and open paths', () => {
   const aasa = JSON.parse(readFileSync('public/.well-known/apple-app-site-association', 'utf8'));
   const paths = Object.fromEntries(
     aasa.applinks.details.map((d: { appIDs: string[]; components: { '/': string }[] }) => [
@@ -143,7 +143,7 @@ test('each app claims only its own invite path', () => {
       d.components.map((c) => c['/']),
     ]),
   );
-  assert.deepEqual(Object.values(paths), [['/i/rec/*'], ['/i/work/*']]);
+  assert.deepEqual(Object.values(paths), [['/i/rec/*', '/o/rec/*'], ['/i/work/*', '/o/work/*']]);
   const links = JSON.parse(readFileSync('public/.well-known/assetlinks.json', 'utf8'));
   assert.deepEqual(
     links.map((l: { target: { package_name: string } }) => l.target.package_name),

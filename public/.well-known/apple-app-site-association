@@ -3,11 +3,17 @@
     "details": [
       {
         "appIDs": ["98478ZA6GS.com.recn.rec", "TEAMID.com.recn.recnRecDesktop"],
-        "components": [{ "/": "/i/rec/*", "comment": "Invite links for RECN Rec; the payload stays in the fragment." }]
+        "components": [
+          { "/": "/i/rec/*", "comment": "Invite links for RECN Rec; the payload stays in the fragment." },
+          { "/": "/o/rec/*", "comment": "Links that open one item in RECN Rec; the kind and id stay in the fragment." }
+        ]
       },
       {
         "appIDs": ["98478ZA6GS.in.recn.work", "TEAMID.in.recn.work"],
-        "components": [{ "/": "/i/work/*", "comment": "Invite links for RECN Work; the payload stays in the fragment." }]
+        "components": [
+          { "/": "/i/work/*", "comment": "Invite links for RECN Work; the payload stays in the fragment." },
+          { "/": "/o/work/*", "comment": "Links that open one item in RECN Work; the kind and id stay in the fragment." }
+        ]
       }
     ]
   }
