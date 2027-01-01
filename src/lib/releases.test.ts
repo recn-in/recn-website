@@ -65,7 +65,7 @@ test('history shows each change once, by day, newest first', async () => {
   ]);
 });
 
-test('Rec, Work and Node tags never match each other', async () => {
+test('Rec, Margin and Node tags never match each other', async () => {
   const t = await import('./releases.ts');
   const tags = {
     rec: 'v0.1.0-beta-nightly.3', mobile: 'mobile-0.1.0-12', work: 'work-v0.1.0-beta-nightly.3',
@@ -77,7 +77,7 @@ test('Rec, Work and Node tags never match each other', async () => {
   }
 });
 
-test('history keeps Work and Node apart from Rec', async () => {
+test('history keeps Margin and Node apart from Rec', async () => {
   const { history } = await import('./releases.ts');
   const days = history([
     release('node-v0.1.0-beta-nightly.2', '2026-10-27T10:00:00Z', ['Pairs by QR']),
@@ -87,7 +87,7 @@ test('history keeps Work and Node apart from Rec', async () => {
     release('v0.0.1-beta-nightly.4', '2026-10-26T07:00:00Z', ['Old']),
   ]);
   assert.deepEqual(days[0].entries.map((e) => [e.family, e.label]), [
-    ['Desktop', 'Nightly 5'], ['Work desktop', 'Nightly 1'], ['Work mobile', 'Build 4'], ['Node', 'Nightly 2'],
+    ['Desktop', 'Nightly 5'], ['Margin desktop', 'Nightly 1'], ['Margin mobile', 'Build 4'], ['Node', 'Nightly 2'],
   ]);
 });
 

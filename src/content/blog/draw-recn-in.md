@@ -13,6 +13,6 @@ So we made draw.recn.in. Open it, type a name, and draw. Send the link, and whoe
 
 The link carries its own key. Your browser locks every stroke with it before anything leaves the tab, and the part of the address that holds the key is never sent to a server. The relay passes the drawing along without being able to read it. Pasted images go straight from one tab to another.
 
-It is the same canvas as RECN Work, not a copy of it. Sketch, write, drop in icons, present frames as slides, export a PNG, SVG or PDF. Your drawings stay in your browser, and they save as Excalidraw files if you want to take them somewhere else.
+It is the same canvas as Margin, not a copy of it. Sketch, write, drop in icons, present frames as slides, export a PNG, SVG or PDF. Your drawings stay in your browser, and they save as Excalidraw files if you want to take them somewhere else.
 
 Draw something. Send the link.
