@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-// RECN Work in a browser shows a QR of https://recn.in/l/work/#<code>. The
+// Margin in a browser shows a QR of https://recn.in/l/work/#<code>. The
 // fragment is a one-time code and the browser's key (RECN ADR-0051). A phone
 // camera opens that address here, so this page runs no script at all: nothing
 // on it can read, keep or send the fragment.

@@ -44,10 +44,10 @@ sudo -iu recn
       <h3 id="nodes">Make a node</h3>
       <p>One install can hold several nodes: Personal, Studio, a client. Each has its own name, its own products and its own devices, and nothing crosses between them. A new install holds none, so make the first:</p>
       <pre><code>recn-node node add Personal --rec</code></pre>
-      <p>Add <code>--work</code> for a node that holds Work too. <code>recn-node node list</code> shows them. Your phone shows the node's name, so Studio reads as “Studio” there.</p>
+      <p>Add <code>--work</code> for a node that holds Margin too. <code>recn-node node list</code> shows them. Your phone shows the node's name, so Studio reads as “Studio” there.</p>
 
       <h3 id="pair">Pair a phone or a laptop</h3>
-      <p>The code comes from your phone or computer, not from the Node. In Rec or Work, open <strong>Settings › Devices › Add a device</strong>. It shows a code. Then, on the Node:</p>
+      <p>The code comes from your phone or computer, not from the Node. In Rec or Margin, open <strong>Settings › Devices › Add a device</strong>. It shows a code. Then, on the Node:</p>
       <pre><code>recn-node pair Personal &lt;code&gt;</code></pre>
       <p>For a node with more than one product, say which: <code>recn-node pair Personal &lt;code&gt; --work</code>. It prints who it paired with. In the dashboard, <strong>Add a device</strong> on the node's page takes the same code.</p>
       <p>Two Nodes never pair with each other. To have a Node at home and one at the studio, add each from the same phone or computer. They then sync as your devices, through the relay when they aren't on the same network.</p>

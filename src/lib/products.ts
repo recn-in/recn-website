@@ -1,4 +1,4 @@
-// The family is RECN. The apps are Rec, Work and Stash (never "RECN Rec" in copy);
+// The family is RECN. The apps are Rec, Margin and Stash (never "RECN Rec" in copy);
 // the server is RECN Node. Every claim here is on main today; what isn't
 // finished says so in the copy.
 export const PRODUCTS = [
@@ -13,21 +13,21 @@ export const PRODUCTS = [
       ['Words', 'Transcription runs on the device. The audio never leaves it. Search a rehearsal for the thing someone said.'],
       ['Your phone is part of it', 'Record on the phone, edit on the laptop. The session is the same on both, and it syncs without a server.'],
     ],
-    together: 'Share a project with the people you play with. They join from a code and come in as a viewer or an editor. You see each other\'s cursors. On the same wifi it works with no internet. Across the internet it goes through an encrypted relay that can\'t read anything. That last part is still in beta.',
+    together: 'Share a project with the people you play with. They join from a code and come in as a viewer, a commenter or an editor. Comment on a recording, a session or a note, in words or with your voice. You see each other\'s cursors. On the same wifi it works with no internet. Across the internet it goes through an encrypted relay that can\'t read anything. That last part is still in beta.',
     platforms: 'macOS · Windows · iPhone · iPad · Android',
   },
   {
-    id: 'work', name: 'Work', who: 'For the thinking around the work',
+    id: 'work', name: 'Margin', who: 'For the thinking around the work',
     line: 'Notes, drawings and projects that live on your devices, and that you can open up to other people and to agents.',
     points: [
       ['Notes', 'A block editor. Headings, lists, tables, code. Paste Markdown and it becomes a note.'],
       ['Drawings', 'Shapes, connectors, labels, and Mermaid diagrams you can edit. A drawing sits inside a note or on its own.'],
       ['Projects', 'Folders that hold notes and drawings and sit inside each other. Three levels deep.'],
       ['Find it', 'One search box across everything. A quick switcher to jump anywhere. Shortcuts you can rebind.'],
-      ['Together', 'Share a project and write in the same note at the same time. Edits merge character by character, so nobody loses a sentence.'],
+      ['Together', 'Share a project and write in the same note at the same time. Edits merge character by character, so nobody loses a sentence. Comment on a note or a drawing, or invite someone only to comment.'],
       ['Agents', 'Through RECN Node, Claude Code and Codex can list your projects and add notes and drawings today. Reading and editing what\'s already there is next.'],
     ],
-    together: 'Work and Rec are separate apps with separate libraries, built on the same engine. Same sync, same sharing, same rule: your data is on your hardware.',
+    together: 'Margin used to be called Work. Margin and Rec are separate apps with separate libraries, built on the same engine. Same sync, same sharing, same rule: your data is on your hardware.',
     platforms: 'macOS · Windows · iPhone and Android soon',
   },
   // Stash is `drive` in the monorepo and in its release tags.
@@ -42,7 +42,7 @@ export const PRODUCTS = [
       ['Nearest path first', 'On the same wifi the bytes go straight across. Away from home, computers connect directly over the internet, or through an encrypted relay that can\'t read anything.'],
       ['Read-only for now', 'Stash never writes into your folder. Two-way sync and phones come later.'],
     ],
-    together: 'This is the first beta, for macOS and Windows. It has passed our tests and has not yet been used on many machines, so expect rough edges. The computer that has the folder has to be on for the others to reach it. Like Rec and Work, there is no account and no cloud copy.',
+    together: 'This is the first beta, for macOS and Windows. It has passed our tests and has not yet been used on many machines, so expect rough edges. The computer that has the folder has to be on for the others to reach it. Like Rec and Margin, there is no account and no cloud copy.',
     platforms: 'macOS · Windows · first beta',
   },
   {

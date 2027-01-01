@@ -15,7 +15,7 @@ const pages = Object.fromEntries(
 const scriptOf = (html: string) => [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
 
 for (const [product, html] of Object.entries(pages)) {
-  const name = product === 'rec' ? 'Rec' : 'Work';
+  const name = product === 'rec' ? 'RECN Rec' : 'Margin';
   const scripts = scriptOf(html);
 
   test(`/o/${product}/ sends no referrer and loads nothing from elsewhere`, () => {
@@ -26,9 +26,9 @@ for (const [product, html] of Object.entries(pages)) {
       assert.match(href, /^https:\/\/(testflight\.apple\.com|play\.google\.com)\//, href);
     }
     for (const [anchor] of html.matchAll(/<a [^>]*>/g)) assert.match(anchor, /rel="noreferrer"/);
-    assert.match(html, new RegExp(`<h1 id="title">Open in RECN ${name}</h1>`));
-    assert.match(html, new RegExp(`>Open in RECN ${name}</a>`));
-    assert.match(html, new RegExp(`Don't have RECN ${name} yet\\?`));
+    assert.match(html, new RegExp(`<h1 id="title">Open in ${name}</h1>`));
+    assert.match(html, new RegExp(`>Open in ${name}</a>`));
+    assert.match(html, new RegExp(`Don't have ${name} yet\\?`));
   });
 
   test(`/o/${product}/ runs only its own pinned inline script`, () => {
@@ -83,7 +83,7 @@ function visit(product: string, fragment: string, pathname = `/o/${product}/`) {
 test('a link names the item and opens it in its app', () => {
   for (const fragment of ['note/abc', 'note/abc?t=3']) {
     const page = visit('work', fragment);
-    assert.equal(page.text('title'), 'A note in RECN Work', fragment);
+    assert.equal(page.text('title'), 'A note in Margin', fragment);
     assert.equal(page.target, 'recn-work://open/note/abc', fragment);
     assert.ok(page.shown('open'), fragment);
   }

@@ -11,7 +11,7 @@ export interface GitHubRelease {
 
 export const RELEASES_API = 'https://api.github.com/repos/recn-in/recn-releases/releases';
 // One regex per product family, anchored on its own tag prefix, so Rec's
-// latest never picks a Work or Node release and the other way round.
+// latest never picks a Margin or Node release and the other way round.
 export const NIGHTLY_TAG = /^v\d+\.\d+\.\d+-beta-nightly\.(\d+)$/;
 export const MOBILE_TAG = /^(?:rec-)?mobile-\d+\.\d+\.\d+-(\d+)$/;
 export const WORK_NIGHTLY_TAG = /^work-v\d+\.\d+\.\d+-beta-nightly\.(\d+)$/;
@@ -23,7 +23,7 @@ export const NODE_NIGHTLY_TAG = /^node-v\d+\.\d+\.\d+-beta-nightly\.(\d+)$/;
 // product; nightlies and mobile builds sit under them.
 export const PRODUCT_TAGS = [
   { id: 'rec', version: /^v\d+\.\d+\.\d+(?:-beta)?$/, nightly: NIGHTLY_TAG, families: ['Desktop', 'Mobile'] },
-  { id: 'work', version: /^work-v\d+\.\d+\.\d+(?:-beta)?$/, nightly: WORK_NIGHTLY_TAG, families: ['Work desktop', 'Work mobile'] },
+  { id: 'work', version: /^work-v\d+\.\d+\.\d+(?:-beta)?$/, nightly: WORK_NIGHTLY_TAG, families: ['Margin desktop', 'Margin mobile'] },
   { id: 'stash', version: /^drive-v\d+\.\d+\.\d+(?:-beta)?$/, nightly: STASH_NIGHTLY_TAG, families: ['Stash desktop'] },
   { id: 'node', version: /^node-v\d+\.\d+\.\d+(?:-beta)?$/, nightly: NODE_NIGHTLY_TAG, families: ['Node'] },
 ] as const;
@@ -50,8 +50,8 @@ export const changes = (body: string | null): string[] => (body ?? '')
 const FAMILIES = [
   { family: 'Desktop', tag: NIGHTLY_TAG, word: 'Nightly' },
   { family: 'Mobile', tag: MOBILE_TAG, word: 'Build' },
-  { family: 'Work desktop', tag: WORK_NIGHTLY_TAG, word: 'Nightly' },
-  { family: 'Work mobile', tag: WORK_MOBILE_TAG, word: 'Build' },
+  { family: 'Margin desktop', tag: WORK_NIGHTLY_TAG, word: 'Nightly' },
+  { family: 'Margin mobile', tag: WORK_MOBILE_TAG, word: 'Build' },
   { family: 'Stash desktop', tag: STASH_NIGHTLY_TAG, word: 'Nightly' },
   { family: 'Node', tag: NODE_NIGHTLY_TAG, word: 'Nightly' },
 ] as const;

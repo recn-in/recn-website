@@ -14,7 +14,7 @@ const pages = Object.fromEntries(
 const scriptOf = (html: string) => [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
 
 for (const [product, html] of Object.entries(pages)) {
-  const name = product === 'rec' ? 'Rec' : 'Work';
+  const name = product === 'rec' ? 'RECN Rec' : 'Margin';
   const scripts = scriptOf(html);
 
   test(`/i/${product}/ sends no referrer and loads nothing from elsewhere`, () => {
@@ -25,8 +25,8 @@ for (const [product, html] of Object.entries(pages)) {
       assert.match(href, /^https:\/\/(testflight\.apple\.com|play\.google\.com)\//, href);
     }
     for (const [anchor] of html.matchAll(/<a [^>]*>/g)) assert.match(anchor, /rel="noreferrer"/);
-    assert.match(html, new RegExp(`<h1 id="title">Open in RECN ${name}</h1>`));
-    assert.match(html, new RegExp(`copy the link and paste it into RECN ${name}\\.`));
+    assert.match(html, new RegExp(`<h1 id="title">Open in ${name}</h1>`));
+    assert.match(html, new RegExp(`copy the link and paste it into ${name}\\.`));
   });
 
   test(`/i/${product}/ runs only its own pinned inline script`, () => {
@@ -62,7 +62,7 @@ test('both pages run the same script', () => {
 });
 
 // The same fragment the RECN repo pins in invite_link_test.dart ("a link
-// holds the layout recn.in reads"): a Work invite to "Album demos · Ş" from
+// holds the layout recn.in reads"): a Margin invite to "Album demos · Ş" from
 // Shubham, Can edit, expiring 2030-01-01T00:00:00Z.
 const vector =
   'AgEBAAGTEfmO5Nl4bp_I-lS2Nc8AAZMR-Y7k2Xhun8j6VLY10AABAgMEBQYHCAkKCwwN' +
@@ -97,7 +97,7 @@ function open(product: string, fragment: string, now = Date.UTC(2026, 10, 10)) {
 test('an invite shows its project, inviter, role and expiry', () => {
   const page = open('work', vector);
   assert.equal(page.text('title'), 'Album demos · Ş');
-  assert.equal(page.text('lede'), 'Shubham invited you to this project in RECN Work.');
+  assert.equal(page.text('lede'), 'Shubham invited you to this project in Margin.');
   assert.equal(page.text('project'), 'Album demos · Ş');
   assert.equal(page.text('from'), 'Shubham');
   assert.equal(page.text('role'), 'Can edit');

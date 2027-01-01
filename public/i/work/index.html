@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VoNKROmoqw1qC0OWmnYTSiGEkPaweIB9OCkgi/JDln4='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ppsjBWgFoeR3/w9nZn0OaFsnKjzdIYVVWu8YrAIgpQY='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<title>Open in RECN Work</title>
+<title>Open in Margin</title>
 <link rel="icon" href="/work-icon-1024.png">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -48,27 +48,27 @@ dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 </head>
 <body>
 <main id="invite">
-<div class="brand"><img src="/work-icon-1024.png" alt=""><span class="label" id="eyebrow">RECN Work · Invite</span></div>
-<h1 id="title">Open in RECN Work</h1>
-<p class="lede" id="lede">Someone invited you to a project in RECN Work.</p>
+<div class="brand"><img src="/work-icon-1024.png" alt=""><span class="label" id="eyebrow">Margin · Invite</span></div>
+<h1 id="title">Open in Margin</h1>
+<p class="lede" id="lede">Someone invited you to a project in Margin.</p>
 <dl id="details" hidden>
 <div><dt>Project</dt><dd id="project"></dd></div>
 <div><dt>From</dt><dd id="from"></dd></div>
 <div><dt>Access</dt><dd id="role"></dd></div>
 <div><dt>Expires</dt><dd id="expires"></dd></div>
 </dl>
-<p class="note" id="note" hidden>These details are what the link says. This page can't check them; RECN Work checks the invite when you open it there. The link works once: whoever opens it first joins.</p>
+<p class="note" id="note" hidden>These details are what the link says. This page can't check them; Margin checks the invite when you open it there. The link works once: whoever opens it first joins.</p>
 <section class="open" aria-labelledby="open-title">
-<h2 class="label" id="open-title">Open in RECN Work</h2>
+<h2 class="label" id="open-title">Open in Margin</h2>
 <ul class="steps">
-<li><b>Have RECN Work on this phone?</b> Go back and tap the invite link again. It opens in the app.</li>
-<li><b>Anywhere else,</b> copy the link and paste it into RECN Work.</li>
+<li><b>Have Margin on this phone?</b> Go back and tap the invite link again. It opens in the app.</li>
+<li><b>Anywhere else,</b> copy the link and paste it into Margin.</li>
 </ul>
 <p class="action"><button class="button" id="copy" type="button">Copy invite link</button></p>
 <p id="status" role="status"></p>
 </section>
 <section class="get" aria-labelledby="get-title">
-<h2 class="label" id="get-title">Don't have RECN Work yet?</h2>
+<h2 class="label" id="get-title">Don't have Margin yet?</h2>
 <ul>
 <li><a href="https://testflight.apple.com/join/NNtW63uv" rel="noreferrer"><strong>iPhone · iPad</strong><small>Join on TestFlight ↗</small></a></li>
 <li><span><strong>Android</strong><small>Coming soon</small></span></li>
@@ -83,7 +83,7 @@ dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
 // project and inviter names, the role and the expiry reach the page, as
 // text; the secret, keys and ids are skipped, never read.
 (function () {
-  var apps = { rec: 'RECN Rec', work: 'RECN Work' };
+  var apps = { rec: 'RECN Rec', work: 'Margin' };
   var roles = ['Can view', 'Can edit'];
   var here = location.pathname.split('/')[2];
   var fragment = location.hash.slice(1);
