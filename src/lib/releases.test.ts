@@ -91,6 +91,30 @@ test('history keeps Margin and Node apart from Rec', async () => {
   ]);
 });
 
+test('a download is never a test build, except for Node, which has no other', async () => {
+  const { downloadOf } = await import('./releases.ts');
+  const withFiles = (tag: string, ...names: string[]) => ({
+    ...release(tag, '2027-01-02T00:00:00Z', []),
+    assets: names.map((name) => ({ name, browser_download_url: '', size: 1 })),
+  });
+  const all = [
+    withFiles('v0.0.1055-beta-nightly.1055', 'a.dmg', 'a.exe'),
+    withFiles('v0.0.1054-beta', 'b.dmg'), // still uploading
+    withFiles('v0.0.1049-beta', 'c.dmg', 'c.exe'),
+    withFiles('node-v0.1.0-beta-nightly.185', 'n.zip'),
+  ];
+  assert.equal(downloadOf('rec', all, ['.dmg', '.exe'])?.tag_name, 'v0.0.1049-beta');
+  assert.equal(downloadOf('rec', all.slice(0, 1), ['.dmg', '.exe']), undefined);
+  assert.equal(downloadOf('node', all, ['.zip'])?.tag_name, 'node-v0.1.0-beta-nightly.185');
+});
+
+test('history leaves out the builds only the owner has', async () => {
+  const { history } = await import('./releases.ts');
+  assert.deepEqual(history([
+    release('work-v0.0.1055-beta-nightly.1055', '2027-01-09T00:00:00Z', ['Not out yet']),
+  ]), []);
+});
+
 test('versioned releases lead each product; nightlies and mobile builds sit under them', async () => {
   const { byProduct, buildName } = await import('./releases.ts');
   assert.equal(buildName('work-v0.0.2-beta-nightly.383'), '0.0.2 beta · nightly 383');

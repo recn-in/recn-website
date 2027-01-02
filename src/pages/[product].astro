@@ -169,10 +169,9 @@ const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5
 </style>
 
 <script>
-  import { RELEASES_API, PRODUCT_TAGS, buildName, changes, type GitHubRelease } from '../lib/releases';
+  import { RELEASES_API, downloadOf, buildName, changes, type GitHubRelease } from '../lib/releases';
 
   const root = document.querySelector<HTMLElement>('[data-release-product]')!;
-  const tags = PRODUCT_TAGS.find((product) => product.id === root.dataset.releaseProduct)!;
   const cards = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-asset-suffix]'));
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((copy) => {
@@ -199,17 +198,13 @@ const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5
     : /Windows/.test(ua) ? 'windows' : '';
   root.querySelector(`[data-release-platform="${mine}"]`)?.classList.add('is-mine');
 
-  fetch(`${RELEASES_API}?per_page=60`, { headers: { Accept: 'application/vnd.github+json' } })
+  fetch(`${RELEASES_API}?per_page=100`, { headers: { Accept: 'application/vnd.github+json' } })
     .then((response) => {
       if (!response.ok) throw new Error(`GitHub releases: ${response.status}`);
       return response.json() as Promise<GitHubRelease[]>;
     })
     .then((all) => {
-      // Newest versioned release whose files have all finished uploading, else the newest nightly with them.
-      const suffixes = cards.map((card) => card.dataset.assetSuffix!);
-      const ready = (tag: RegExp) => all.find((release) => !release.draft && tag.test(release.tag_name)
-        && suffixes.every((suffix) => release.assets.some((asset) => asset.name.endsWith(suffix))));
-      const latest = ready(tags.version) ?? ready(tags.nightly);
+      const latest = downloadOf(root.dataset.releaseProduct!, all, cards.map((card) => card.dataset.assetSuffix!));
       if (!latest) return;
 
       for (const card of cards) {
