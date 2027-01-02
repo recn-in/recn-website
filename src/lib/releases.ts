@@ -28,6 +28,19 @@ export const PRODUCT_TAGS = [
   { id: 'node', version: /^node-v\d+\.\d+\.\d+(?:-beta)?$/, nightly: NODE_NIGHTLY_TAG, families: ['Node'] },
 ] as const;
 
+// Since January 2027 a desktop build is `0.0.N-beta-nightly.N` while only the
+// owner has it, and `0.0.N-beta` once testers do.
+const UNSENT = /\.(\d+)-beta-nightly\.\1$/;
+
+/** The newest release of a product to download, with every file uploaded. */
+export const downloadOf = (id: string, all: GitHubRelease[], suffixes: string[]) => {
+  const product = PRODUCT_TAGS.find((candidate) => candidate.id === id)!;
+  const ready = (tag: RegExp) => all.find((release) => !release.draft && tag.test(release.tag_name)
+    && suffixes.every((suffix) => release.assets.some((asset) => asset.name.endsWith(suffix))));
+  // Node is published only as nightlies. An app's nightly is a test build.
+  return ready(product.version) ?? (id === 'node' ? ready(product.nightly) : undefined);
+};
+
 /** `work-v0.0.2-beta-nightly.383` → `0.0.2 beta · nightly 383`. */
 export const buildName = (tag: string) => tag
   .replace(/^(work-|drive-|node-)?v/, '').replace('-beta', ' beta').replace('-nightly.', ' · nightly ');
@@ -70,7 +83,7 @@ export const history = (all: GitHubRelease[]): Day[] => {
   const seen = new Map<Family, Set<string>>(FAMILIES.map(({ family }) => [family, new Set()]));
   const days = new Map<string, Map<Family, { builds: number[]; lines: string[] }>>();
   const dated = all
-    .filter((release) => !release.draft && release.published_at)
+    .filter((release) => !release.draft && release.published_at && !UNSENT.test(release.tag_name))
     .sort((a, b) => a.published_at!.localeCompare(b.published_at!));
   let baseline = true;
 
