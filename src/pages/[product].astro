@@ -198,13 +198,21 @@ const copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5
     : /Windows/.test(ua) ? 'windows' : '';
   root.querySelector(`[data-release-platform="${mine}"]`)?.classList.add('is-mine');
 
-  fetch(`${RELEASES_API}?per_page=100`, { headers: { Accept: 'application/vnd.github+json' } })
-    .then((response) => {
+  const product = root.dataset.releaseProduct!;
+  const suffixes = cards.map((card) => card.dataset.assetSuffix!);
+  // An app that has not been released for months can sit behind many newer builds of the others.
+  const findDownload = async () => {
+    for (let page = 1; ; page += 1) {
+      const response = await fetch(`${RELEASES_API}?per_page=100&page=${page}`, { headers: { Accept: 'application/vnd.github+json' } });
       if (!response.ok) throw new Error(`GitHub releases: ${response.status}`);
-      return response.json() as Promise<GitHubRelease[]>;
-    })
-    .then((all) => {
-      const latest = downloadOf(root.dataset.releaseProduct!, all, cards.map((card) => card.dataset.assetSuffix!));
+      const batch = await response.json() as GitHubRelease[];
+      const found = downloadOf(product, batch, suffixes);
+      if (found || batch.length < 100) return found;
+    }
+  };
+
+  findDownload()
+    .then((latest) => {
       if (!latest) return;
 
       for (const card of cards) {
